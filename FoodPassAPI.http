@@ -1,0 +1,87 @@
+@FoodPassAPI_HostAddress = http://localhost:5000
+
+### WeatherForecast (plantilla)
+GET {{FoodPassAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+### ── CATEGORÍAS ─────────────────────────────────────────────
+GET {{FoodPassAPI_HostAddress}}/api/servicios/categorias
+Accept: application/json
+
+###
+
+POST {{FoodPassAPI_HostAddress}}/api/servicios/categorias
+Content-Type: application/json
+
+{
+  "nombre": "Bebidas Calientes",
+  "descripcion": "Café, Chocolate, Aromáticas"
+}
+
+###
+
+PATCH {{FoodPassAPI_HostAddress}}/api/servicios/categorias/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nombre": "Almuerzo Ejecutivo Actualizado",
+  "descripcion": "Plato fuerte del día"
+}
+
+###
+
+DELETE {{FoodPassAPI_HostAddress}}/api/servicios/categorias/1
+
+###
+
+### ── PRODUCTOS ───────────────────────────────────────────────
+GET {{FoodPassAPI_HostAddress}}/api/servicios/productos
+Accept: application/json
+
+###
+
+POST {{FoodPassAPI_HostAddress}}/api/servicios/productos
+Content-Type: application/json
+
+{
+  "categoriaId": 1,
+  "nombre": "Corrientazo del Día",
+  "descripcion": "Arroz, frijol, carne asada y tajada",
+  "precio": 12000,
+  "stockDiario": 100,
+  "estaActivo": true
+}
+
+###
+
+### ── PEDIDOS ─────────────────────────────────────────────────
+GET {{FoodPassAPI_HostAddress}}/api/servicios/pedidos
+Accept: application/json
+
+###
+
+POST {{FoodPassAPI_HostAddress}}/api/servicios/pedidos
+Content-Type: application/json
+
+{
+  "usuarioId": 3,
+  "total": 12000,
+  "estado": "Pendiente"
+}
+
+###
+
+### ── PAGOS ───────────────────────────────────────────────────
+GET {{FoodPassAPI_HostAddress}}/api/servicios/pagos
+Accept: application/json
+
+###
+
+### ── HISTORIAL BENEFICIOS SENA ───────────────────────────────
+GET {{FoodPassAPI_HostAddress}}/api/servicios/historial-beneficios
+Accept: application/json
+
+###
